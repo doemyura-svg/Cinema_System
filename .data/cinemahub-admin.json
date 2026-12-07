@@ -1,0 +1,376 @@
+{
+  "users": [
+    {
+      "id": "USR-001",
+      "name": "Nora Adams",
+      "email": "admin@cinemahub.demo",
+      "role": "Admin",
+      "status": "Active",
+      "lastActive": "Just now"
+    },
+    {
+      "id": "USR-002",
+      "name": "Yura",
+      "email": "doemyura@gmail.com",
+      "role": "Manager",
+      "status": "Active",
+      "lastActive": "8 min ago"
+    },
+    {
+      "id": "USR-003",
+      "name": "Sofia Khan",
+      "email": "cashier@cinemahub.demo",
+      "role": "Cashier",
+      "status": "Active",
+      "lastActive": "1 hour ago"
+    },
+    {
+      "id": "STAFF-CASHIER02",
+      "name": "Cashier 02",
+      "email": "cashier02@cinemahub.demo",
+      "role": "Cashier",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-CLEANER01",
+      "name": "Cleaner 01",
+      "email": "cleaner01@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-CLEANER02",
+      "name": "Cleaner 02",
+      "email": "cleaner02@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-CLEANER03",
+      "name": "Cleaner 03",
+      "email": "cleaner03@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-OPERATOR01",
+      "name": "Operator 01",
+      "email": "operator01@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-OPERATOR02",
+      "name": "Operator 02",
+      "email": "operator02@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-OPERATOR03",
+      "name": "Operator 03",
+      "email": "operator03@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "USR-004",
+      "name": "Ticket Checker 01",
+      "email": "checker@cinemahub.demo",
+      "role": "Ticket Checker",
+      "status": "Active",
+      "lastActive": "Yesterday"
+    },
+    {
+      "id": "STAFF-CHECKER02",
+      "name": "Ticket Checker 02",
+      "email": "checker02@cinemahub.demo",
+      "role": "Ticket Checker",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-SELLER01",
+      "name": "Seller 01",
+      "email": "seller01@cinemahub.demo",
+      "role": "Seller",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-SELLER02",
+      "name": "Seller 02",
+      "email": "seller02@cinemahub.demo",
+      "role": "Seller",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-GUIDE01",
+      "name": "Guide 01",
+      "email": "guide01@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-GUIDE02",
+      "name": "Guide 02",
+      "email": "guide02@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-GUIDE03",
+      "name": "Guide 03",
+      "email": "guide03@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "STAFF-SECURITY01",
+      "name": "Security 01",
+      "email": "security01@cinemahub.demo",
+      "role": "Security",
+      "status": "Active",
+      "lastActive": "Never"
+    },
+    {
+      "id": "USR-005",
+      "name": "Emma Wilson",
+      "email": "emma@cinemahub.demo",
+      "role": "Cashier",
+      "status": "Disabled",
+      "lastActive": "3 days ago"
+    }
+  ],
+  "audit": [
+    {
+      "id": "AUD-B393F3",
+      "action": "Staff profile updated",
+      "details": "Staff profile image was changed",
+      "actor": "Yura DOEM",
+      "createdAt": "2026-12-05T12:58:00.631Z"
+    },
+    {
+      "id": "AUD-41AE72",
+      "action": "Staff profile updated",
+      "details": "Staff profile image was changed",
+      "actor": "Yura",
+      "createdAt": "2026-12-05T12:34:20.046Z"
+    },
+    {
+      "id": "AUD-BBA084",
+      "action": "Admin profile updated",
+      "details": "Administrator profile image was changed",
+      "actor": "Nora Adams",
+      "createdAt": "2026-12-05T12:17:55.208Z"
+    },
+    {
+      "id": "AUD-287409",
+      "action": "Admin profile updated",
+      "details": "Administrator profile image was changed",
+      "actor": "Nora Adams",
+      "createdAt": "2026-12-05T12:11:05.872Z"
+    },
+    {
+      "id": "AUD-101",
+      "action": "Ticket verified",
+      "details": "Ticket CH-8521 was marked as used at Hall 3",
+      "actor": "Daniel Brown",
+      "createdAt": "2026-12-04T10:42:00"
+    },
+    {
+      "id": "AUD-102",
+      "action": "User role changed",
+      "details": "Marcus Lee changed from Cashier to Manager",
+      "actor": "Nora Adams",
+      "createdAt": "2026-12-04T10:18:00"
+    },
+    {
+      "id": "AUD-103",
+      "action": "System setting updated",
+      "details": "Seat hold duration changed to 5 minutes",
+      "actor": "Nora Adams",
+      "createdAt": "2026-12-04T09:55:00"
+    },
+    {
+      "id": "AUD-104",
+      "action": "Showtime cancelled",
+      "details": "Venom: The Last Dance at 21:30 was cancelled",
+      "actor": "Marcus Lee",
+      "createdAt": "2026-12-03T18:30:00"
+    }
+  ],
+  "settings": {
+    "cinemaName": "CinemaHub Sen Sok",
+    "timezone": "Asia/Bangkok",
+    "holdMinutes": 5,
+    "cancellationMinutes": 30,
+    "ticketPrice": 17,
+    "allowCounterRefunds": true,
+    "requireTwoFactor": false
+  },
+  "movieTypes": [
+    {
+      "id": "TYPE-001",
+      "name": "2D",
+      "description": "Standard digital cinema presentation",
+      "status": "Active"
+    },
+    {
+      "id": "TYPE-002",
+      "name": "3D",
+      "description": "Three-dimensional stereoscopic presentation",
+      "status": "Active"
+    },
+    {
+      "id": "TYPE-003",
+      "name": "IMAX",
+      "description": "Large-format immersive presentation",
+      "status": "Active"
+    },
+    {
+      "id": "TYPE-004",
+      "name": "VIP",
+      "description": "Premium auditorium experience",
+      "status": "Inactive"
+    }
+  ],
+  "movies": [
+    {
+      "id": "MOV-001",
+      "title": "Venom: The Last Dance",
+      "genre": "Action / Sci-Fi",
+      "description": "Eddie and Venom are on the run, facing a devastating decision as their worlds close in.",
+      "duration": 109,
+      "rating": "PG-13",
+      "status": "Now Showing",
+      "posterUrl": "https://media.themoviedb.org/t/p/w300_and_h450_face/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg"
+    },
+    {
+      "id": "MOV-002",
+      "title": "A Minecraft Movie",
+      "genre": "Adventure / Comedy",
+      "description": "Four misfits are pulled through a mysterious portal into a cubic world.",
+      "duration": 101,
+      "rating": "PG",
+      "status": "Now Showing",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg"
+    },
+    {
+      "id": "MOV-003",
+      "title": "The Wild Robot",
+      "genre": "Animation / Adventure",
+      "description": "A robot finds herself stranded on an island and forms an unlikely family.",
+      "duration": 102,
+      "rating": "PG",
+      "status": "Coming Soon",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg"
+    },
+    {
+      "id": "MOV-004",
+      "title": "Gatto",
+      "genre": "Animation / Adventure",
+      "description": "A Venetian cat caught up with a feline crime boss discovers an unexpected friendship and a new purpose.",
+      "duration": 100,
+      "rating": "PG",
+      "status": "Coming Soon",
+      "posterUrl": "https://media.themoviedb.org/t/p/w500/jNDWZ8hV7LHATIhaA3pDV5iWWcZ.jpg"
+    },
+    {
+      "id": "MOV-005",
+      "title": "Forgotten Island",
+      "genre": "Animation / Adventure",
+      "description": "Two best friends find themselves on a fantastical island where their memories are at stake.",
+      "duration": 95,
+      "rating": "PG",
+      "status": "Now Showing",
+      "posterUrl": "https://media.themoviedb.org/t/p/w500/myd1K3gefdNAWFsGNRDdMeiK9Qg.jpg"
+    },
+    {
+      "id": "MOV-006",
+      "title": "Jumanji: The Next Level",
+      "genre": "Adventure / Comedy",
+      "description": "The gang returns to Jumanji to rescue a friend and faces unfamiliar challenges in the game.",
+      "duration": 123,
+      "rating": "PG-13",
+      "status": "Now Showing",
+      "posterUrl": "https://media.themoviedb.org/t/p/w500/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg"
+    }
+  ],
+  "sales": [
+    {
+      "id": "POS-1048",
+      "movie": "Venom: The Last Dance",
+      "seats": 2,
+      "payment": "Card",
+      "cashier": "Sofia Khan",
+      "amount": 34,
+      "createdAt": "2026-12-04T10:20:00"
+    },
+    {
+      "id": "POS-1047",
+      "movie": "A Minecraft Movie",
+      "seats": 4,
+      "payment": "Cash",
+      "cashier": "Sofia Khan",
+      "amount": 56,
+      "createdAt": "2026-12-04T09:42:00"
+    },
+    {
+      "id": "POS-1046",
+      "movie": "The Wild Robot",
+      "seats": 3,
+      "payment": "Wallet",
+      "cashier": "Emma Wilson",
+      "amount": 48,
+      "createdAt": "2026-12-03T18:15:00"
+    }
+  ],
+  "tickets": [],
+  "readiness": {
+    "Hall 1": {
+      "Cleaning confirmed": false,
+      "Equipment tested": false,
+      "Doors and aisles clear": false,
+      "Presentation ready": false
+    },
+    "Hall 2": {
+      "Cleaning confirmed": false,
+      "Equipment tested": false,
+      "Doors and aisles clear": false,
+      "Presentation ready": false
+    },
+    "Hall 3": {
+      "Cleaning confirmed": false,
+      "Equipment tested": false,
+      "Doors and aisles clear": false,
+      "Presentation ready": false
+    }
+  },
+  "incidents": [],
+  "staffRosterVersion": 1,
+  "movieCatalogVersion": 1,
+  "profileImageUrl": "/api/posters/80a5f270-d188-45c2-8db0-1e9b3ee0e687.jpg",
+  "profileImages": {
+    "STAFF-DOEMYURA": "/api/posters/c59768c3-2bf3-468e-92f9-4177cb44bd36.jpg",
+    "CUS-002": "/api/posters/b18b1417-4243-4228-aeb5-4efa13b7687d.jpg"
+  },
+  "bookings": [],
+  "bookingAdSessions": {
+    "RI47_fZU6Y70fxwwhEM860RPTQXBiOBP": {
+      "customerId": "CUS-002",
+      "startedAt": 1796476807713
+    }
+  }
+}

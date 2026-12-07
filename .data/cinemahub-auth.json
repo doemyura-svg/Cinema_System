@@ -1,0 +1,208 @@
+{
+  "users": [
+    {
+      "id": "USR-001",
+      "name": "Nora Adams",
+      "email": "admin@cinemahub.demo",
+      "role": "Admin",
+      "status": "Active",
+      "passwordHash": "8da5e8435c66c3c973c8b503322151128e2c26991049c8a7374d5b27007e6ea37823a3cdaea0cc93652b03e7be9d1fc82444088285e2ea2e4969457637606271",
+      "passwordSalt": "84323c89a19c2e3e7c7ecfa6dcc79c2e"
+    },
+    {
+      "id": "USR-002",
+      "name": "Marcus Lee",
+      "email": "manager@cinemahub.demo",
+      "role": "Manager",
+      "status": "Disabled",
+      "passwordHash": "66ba6e1942a1480b5664cc8f92089cb3d07daec58c1c5eb5ec47797e1dedc6c0f99a966694fba0c72002436ce3ebed0c1ec98b94efb6f4c8d4d8b3b316e973c8",
+      "passwordSalt": "4cf907d5e49acb4083b380e22f471fa2"
+    },
+    {
+      "id": "USR-003",
+      "name": "Sofia Khan",
+      "email": "cashier@cinemahub.demo",
+      "role": "Cashier",
+      "status": "Active",
+      "passwordHash": "cd4ecaf2f6cbf0eca46d54c9d6af16ab156d5a78ad146c85ca79ef2de187f19e8fc3e88a4767fde3840a9d3116bff14e4229807142ed532b85fda32d932faf86",
+      "passwordSalt": "70f52469dc0fcee050bdc56564b85ac0"
+    },
+    {
+      "id": "USR-004",
+      "name": "Ticket Checker 01",
+      "email": "checker@cinemahub.demo",
+      "role": "Ticket Checker",
+      "status": "Active",
+      "passwordHash": "d21f394986c9f56c903678849aa243f3ce7eb885aea8a939dacd80c60c702e4bf79e904e0ef75f07c7c1477b7da17938ce3ff0369485058fa1b6e14db748fbfc",
+      "passwordSalt": "141547ae90af8e6e68263e5ba4f4ba13"
+    },
+    {
+      "id": "USR-005",
+      "name": "Jamie Carter",
+      "email": "customer@cinemahub.demo",
+      "role": "Customer",
+      "status": "Active",
+      "passwordHash": "cc4bb4068b44a3f4c55b5d83e57158ad0d6701f595b86bd28ade49d1ab544ac09aaff178781704e515ce7b47c0d64d657c2e85deea29b579d27baf26c48ada34",
+      "passwordSalt": "4f409628e23323d39a7ededd977abfcc"
+    },
+    {
+      "id": "STAFF-DOEMYURA",
+      "name": "Yura",
+      "email": "doemyura@gmail.com",
+      "role": "Manager",
+      "status": "Active",
+      "passwordHash": "25dbf49a36b44246120f497fa8a5531c9473a0b24c9fedd455126763e342aa4492f90881163ad64c9b6a43f7756c79040459c7699bfd3f11e623f254cd9750e5",
+      "passwordSalt": "fb8c5a6178f8313d40a8918f2819b156"
+    },
+    {
+      "id": "STAFF-CASHIER02",
+      "name": "Cashier 02",
+      "email": "cashier02@cinemahub.demo",
+      "role": "Cashier",
+      "status": "Active",
+      "passwordHash": "22df4a4815d97579a0519fbaba4ba8657362356bd3988f0ea9bb9fe2ad1864e34b65413bb287eed177fb9f7b9e44902fe6a5ad958ae66a2076c272a9a183c9ab",
+      "passwordSalt": "cad7e9f783cc1d2998ada06d23c6aa0c"
+    },
+    {
+      "id": "STAFF-CLEANER01",
+      "name": "Cleaner 01",
+      "email": "cleaner01@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "passwordHash": "a4a02808d434dca19c023db57bc89fa1bfb314ed7c550b9effbcbea5ce004cf906051cddae70633e10d429bbe9d696be038e808e9569e692da0211c19666c2bb",
+      "passwordSalt": "322178e2fb4beb9cfb2a4a7a4000da2e"
+    },
+    {
+      "id": "STAFF-CLEANER02",
+      "name": "Cleaner 02",
+      "email": "cleaner02@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "passwordHash": "e28449f64e4b3b564944ea2da31c2532cc49972079e60c86dee85db6821175b22941627c6606fd4ddbcd5c76ec9368e39f8b66657f4da31994caf406e8bcba37",
+      "passwordSalt": "2309fa5338fbd49fecfa851307cd64f0"
+    },
+    {
+      "id": "STAFF-CLEANER03",
+      "name": "Cleaner 03",
+      "email": "cleaner03@cinemahub.demo",
+      "role": "Cleaner",
+      "status": "Active",
+      "passwordHash": "de72cd2c37715f97d1d4b6f3559d48bf1bf134cf30fb2f402026b612754590479293ad44a030bb29532749546601ead791f2c39f9efac59bcaa2c60678a48091",
+      "passwordSalt": "6d4f652eec1c62ebef60a5b7190fa1f1"
+    },
+    {
+      "id": "STAFF-OPERATOR01",
+      "name": "Operator 01",
+      "email": "operator01@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "passwordHash": "24aa9c9a87d3aebd3f52a9006ee92351fdbd5d184da7e35b59d1786879b280401c9468a99f2b117962abd728a4eb094aa4712c4f2fdb3ccef9a63a3c024c8e87",
+      "passwordSalt": "6f3a06e03a532d0a6ad95495651494a8"
+    },
+    {
+      "id": "STAFF-OPERATOR02",
+      "name": "Operator 02",
+      "email": "operator02@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "passwordHash": "b10b72e8bdf46d2c53afb761cbf58d3a0792ae18bd8083dae8a3164916406d18b663a85de44a494a3426b9a14966843987e20822ef2f33a1311455eb971776f4",
+      "passwordSalt": "59aab8bc502cea4cc33189b3451aa508"
+    },
+    {
+      "id": "STAFF-OPERATOR03",
+      "name": "Operator 03",
+      "email": "operator03@cinemahub.demo",
+      "role": "Operator",
+      "status": "Active",
+      "passwordHash": "914dd44d6ba04d713b8d6fa2bff0d83629a4a45f32eb7294dac85e5edc4aba4c11b6c95f24659c87788c3befff41da2702ac8859b88ea3f74e03e0afc062db4e",
+      "passwordSalt": "2f24a1aea72f676e402e1c65a4f1c26b"
+    },
+    {
+      "id": "STAFF-CHECKER02",
+      "name": "Ticket Checker 02",
+      "email": "checker02@cinemahub.demo",
+      "role": "Ticket Checker",
+      "status": "Active",
+      "passwordHash": "6e54288e506560dd012989f145cfb1c47c76239d81e3b157bdeeba4036612e02defdef587479c34c9562a403373288cbb1c1a320a0ea7ca7680cfea88c2892a3",
+      "passwordSalt": "f3f879332d888b38e58545ad20333c7c"
+    },
+    {
+      "id": "STAFF-SELLER01",
+      "name": "Seller 01",
+      "email": "seller01@cinemahub.demo",
+      "role": "Seller",
+      "status": "Active",
+      "passwordHash": "2ee2a77b680e4c88b9b577d69babfb9a5bb8a66659fa5d1cb06a23f5bdeb3f224fb041e737fe9eb274b0b660fd7d19a70f6b2de98cd85a13871dc09de78b14a8",
+      "passwordSalt": "f41b4cc1ecfd7421fa7503b3eb27ba8a"
+    },
+    {
+      "id": "STAFF-SELLER02",
+      "name": "Seller 02",
+      "email": "seller02@cinemahub.demo",
+      "role": "Seller",
+      "status": "Active",
+      "passwordHash": "0b501d2e1a72e191cc3209e6ec19f1b16f8e16c31049b52030a955ab229498c291b5d0ae19f9800fb8b18b27e51fbffe5aef0f27c2df910e4f78a76a7d7054a1",
+      "passwordSalt": "f026e1e7ddd5168a5a2b2838e10c8de0"
+    },
+    {
+      "id": "STAFF-GUIDE01",
+      "name": "Guide 01",
+      "email": "guide01@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "passwordHash": "8c9bbd834601c513ff5d314c6d724cc366d9405ebe89420ea0e14f24e04c437eda65c7defd474914c3c31ba2005fdb95ca6e39c00b08a1d6e321d931e331dd89",
+      "passwordSalt": "9ad49a17271253b47126982a3bd3096f"
+    },
+    {
+      "id": "STAFF-GUIDE02",
+      "name": "Guide 02",
+      "email": "guide02@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "passwordHash": "134d0835da2020583e69ceb806871a323c8b2163955623bf11a3dd9d9f652fa5f8eccf6f60617ccc4e839db0ebdac503182fe18ba8ce42ee663a24422534b6b9",
+      "passwordSalt": "c9d73aceb8e34bc8ba27c417bf0c9a99"
+    },
+    {
+      "id": "STAFF-GUIDE03",
+      "name": "Guide 03",
+      "email": "guide03@cinemahub.demo",
+      "role": "Guide",
+      "status": "Active",
+      "passwordHash": "4a324743deeb9c3a04963a423f0887568440e2119ae97d85be7c4a6b27cd690be72157e1bdfa322ef698a38ad5aad41e60399fe0adeea943674290d2af420536",
+      "passwordSalt": "012b771bf014b89c39f4d2a44a4be2e3"
+    },
+    {
+      "id": "STAFF-SECURITY01",
+      "name": "Security 01",
+      "email": "security01@cinemahub.demo",
+      "role": "Security",
+      "status": "Active",
+      "passwordHash": "2850b1cf56c6379ba77839e897ecda9d992176f8228e12ba0e33b9089515e335855aa643c84b8d8cf1c3e302c11ff656fbb7aba46aab2f07c92bcc52f538d85b",
+      "passwordSalt": "a534650f4382452223367dd00feeeb99"
+    },
+    {
+      "id": "CUS-002",
+      "name": "Yura DOEM",
+      "email": "jospider200@gmail.com",
+      "role": "Customer",
+      "status": "Active",
+      "passwordHash": "cfea48fe2a8a2b1e42a984f34ecfa29b2d8d0acadfed5536127ff48afbacdf6a65634d8b91f7cf10fcf59a2c5de552b16d3d930fd53e441170254c86d86b7372",
+      "passwordSalt": "ae7729c942c42e6e613a7194fecfdfa3"
+    }
+  ],
+  "sessions": {
+    "KUKQZ8th9WWo1f2daxGmoOwRfGJcxQA_Yh5l8Zeok40": {
+      "userId": "CUS-002",
+      "expiresAt": 1796504248882
+    },
+    "ejo3UIxy-ySIUmVY9jytH26W8YAfKNOX1rsMA6zmdoY": {
+      "userId": "USR-001",
+      "expiresAt": 1799125560087
+    },
+    "fh-CGgEMuWKYRZd5jilqQFUo5enU0YwOCenorjq8jKY": {
+      "userId": "USR-001",
+      "expiresAt": 1799194782700
+    }
+  },
+  "staffRosterVersion": 1
+}

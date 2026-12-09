@@ -22,6 +22,12 @@ const posterUrlSchema = z.string().trim().refine(
   "Enter a valid poster URL or upload an image",
 );
 
+const trailerUrlSchema = z.string().trim().refine(
+  (value) => value === ""
+    || z.string().url().safeParse(value).success,
+  "Enter a valid trailer URL",
+);
+
 function currentUser(request: NextRequest) {
   const token = request.cookies.get("cinemahub_session")?.value;
   return getSessionUser(token);
@@ -84,6 +90,7 @@ export async function POST(request: NextRequest) {
         rating: z.string().trim().min(1).max(12),
         status: z.enum(["Now Showing", "Coming Soon", "Ended"]),
         posterUrl: posterUrlSchema,
+        trailerUrl: trailerUrlSchema.optional(),
       });
       return NextResponse.json(createMovie(schema.parse(body)), { status: 201 });
     }
@@ -128,6 +135,7 @@ export async function POST(request: NextRequest) {
         rating: z.string().trim().min(1).max(12).optional(),
         status: z.enum(["Now Showing", "Coming Soon", "Ended"]).optional(),
         posterUrl: posterUrlSchema.optional(),
+        trailerUrl: trailerUrlSchema.optional(),
       });
       return NextResponse.json(updateMovie(body.id, schema.parse(body)));
     }

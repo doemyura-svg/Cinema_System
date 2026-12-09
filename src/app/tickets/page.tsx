@@ -20,12 +20,12 @@ export default async function TicketsPage({ searchParams }: TicketsPageProps) {
   const returnTo = `/tickets${initialMovieId ? `?movie=${encodeURIComponent(initialMovieId)}` : ""}`;
 
   return (
-    <main className="public-page">
+    <main className="public-page ticket-page">
       <SiteHeader solid />
       <section className="public-page-heading">
         <span className="eyebrow">CINEMAHUB SEN SOK</span>
-        <h1>Book your tickets</h1>
-        <p>Choose a movie, showtime, and ticket quantity for our Sen Sok cinema.</p>
+        <h1>Book your cinema experience</h1>
+        <p>Choose your movie, screening, seats, and payment method.</p>
       </section>
       {user?.role === "Customer" ? (
         <TicketBooking initialMovieId={initialMovieId} />

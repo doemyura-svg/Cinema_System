@@ -48,6 +48,12 @@ export type AdminMovie = {
   rating: string;
   status: "Now Showing" | "Coming Soon" | "Ended";
   posterUrl: string;
+  releaseDate?: string;
+  director?: string;
+  cast?: string[];
+  trailerUrl?: string;
+  score?: number;
+  popularity?: number;
 };
 
 export type CinemaSale = {
@@ -79,9 +85,13 @@ export type CinemaBooking = {
   movieId: string;
   movie: string;
   cinema: string;
+  cinemaId?: string;
+  hall?: string;
   showDate: string;
   showTime: string;
   seats: number;
+  seatNumbers?: string[];
+  paymentMethod?: string;
   discountApplied: boolean;
   totalAmount: number;
   status: "Awaiting payment" | "Demo payment confirmed";
@@ -129,7 +139,167 @@ const dataFile = path.join(dataDir, "cinemahub-admin.json");
 const movieCatalogAdditions: AdminMovie[] = [
   { id: "MOV-004", title: "Gatto", genre: "Animation / Adventure", description: "A Venetian cat caught up with a feline crime boss discovers an unexpected friendship and a new purpose.", duration: 100, rating: "PG", status: "Coming Soon", posterUrl: "https://media.themoviedb.org/t/p/w500/jNDWZ8hV7LHATIhaA3pDV5iWWcZ.jpg" },
   { id: "MOV-005", title: "Forgotten Island", genre: "Animation / Adventure", description: "Two best friends find themselves on a fantastical island where their memories are at stake.", duration: 95, rating: "PG", status: "Now Showing", posterUrl: "https://media.themoviedb.org/t/p/w500/myd1K3gefdNAWFsGNRDdMeiK9Qg.jpg" },
-  { id: "MOV-006", title: "Jumanji: The Next Level", genre: "Adventure / Comedy", description: "The gang returns to Jumanji to rescue a friend and faces unfamiliar challenges in the game.", duration: 123, rating: "PG-13", status: "Now Showing", posterUrl: "https://media.themoviedb.org/t/p/w500/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg" },
+  { id: "MOV-006", title: "Jumanji: The Next Level", genre: "Adventure / Comedy", description: "The gang returns to Jumanji to rescue a friend and faces unfamiliar challenges in the game.", duration: 123, rating: "PG-13", status: "Now Showing", posterUrl: "https://media.themoviedb.org/t/p/w500/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg", trailerUrl: "https://www.youtube.com/watch?v=rBxcF-r9Ibs" },
+  {
+    id: "MOV-007",
+    title: "Jumanji: Welcome to the Jungle",
+    genre: "Action / Adventure / Comedy / Fantasy",
+    description: "Four high-school students discover an old video game and are pulled into a jungle adventure where they must work together to find their way home.",
+    duration: 119,
+    rating: "PG-13",
+    status: "Now Showing",
+    posterUrl: "https://image.tmdb.org/t/p/w500/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg",
+    releaseDate: "2017-12-20",
+    director: "Jake Kasdan",
+    cast: ["Dwayne Johnson", "Jack Black", "Kevin Hart", "Karen Gillan"],
+    trailerUrl: "https://www.youtube.com/watch?v=2QKg5SZ_35I",
+    score: 6.9,
+    popularity: 91,
+  },
+  {
+    id: "MOV-008",
+    title: "Avengers: Endgame",
+    genre: "Action / Adventure / Science Fiction",
+    description: "After devastating losses, the remaining Avengers reunite for one last effort to restore the universe and confront Thanos.",
+    duration: 181,
+    rating: "PG-13",
+    status: "Now Showing",
+    posterUrl: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    releaseDate: "2019-04-26",
+    director: "Anthony Russo, Joe Russo",
+    cast: ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo", "Scarlett Johansson"],
+    trailerUrl: "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+    score: 8.3,
+    popularity: 100,
+  },
+  {
+    id: "MOV-009",
+    title: "Spider-Man: No Way Home",
+    genre: "Action / Adventure / Science Fiction",
+    description: "When Peter Parker's identity is exposed, he seeks help from Doctor Strange, setting off a reality-bending adventure.",
+    duration: 148,
+    rating: "PG-13",
+    status: "Now Showing",
+    posterUrl: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    releaseDate: "2021-12-17",
+    director: "Jon Watts",
+    cast: ["Tom Holland", "Zendaya", "Benedict Cumberbatch", "Jacob Batalon"],
+    trailerUrl: "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+    score: 8.0,
+    popularity: 98,
+  },
+  {
+    id: "MOV-010",
+    title: "Avatar: The Way of Water",
+    genre: "Action / Adventure / Fantasy / Science Fiction",
+    description: "Jake and Neytiri protect their family and seek refuge among the ocean clans as a renewed threat reaches Pandora.",
+    duration: 192,
+    rating: "PG-13",
+    status: "Now Showing",
+    posterUrl: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+    releaseDate: "2022-12-16",
+    director: "James Cameron",
+    cast: ["Sam Worthington", "Zoe Saldaña", "Sigourney Weaver", "Kate Winslet"],
+    trailerUrl: "https://www.youtube.com/watch?v=d9MyW72ELq0",
+    score: 7.6,
+    popularity: 97,
+  },
+  {
+    id: "MOV-011",
+    title: "Fast X",
+    genre: "Action / Crime / Thriller",
+    description: "Dom Toretto and his family face a dangerous new enemy determined to make them pay for the past.",
+    duration: 142,
+    rating: "PG-13",
+    status: "Now Showing",
+    posterUrl: "https://image.tmdb.org/t/p/w500/fiVW06jE7z9YnO4trhaMEdclSiC.jpg",
+    releaseDate: "2023-05-19",
+    director: "Louis Leterrier",
+    cast: ["Vin Diesel", "Michelle Rodriguez", "Jason Momoa", "Brie Larson"],
+    trailerUrl: "https://www.youtube.com/watch?v=32RAq6JzY-w",
+    score: 5.8,
+    popularity: 88,
+  },
+  {
+    id: "MOV-012",
+    title: "The Super Mario Bros. Movie",
+    genre: "Adventure / Animation / Comedy / Fantasy",
+    description: "Mario and Luigi are transported to a colorful new world, where Mario joins Princess Peach on a quest to save his brother.",
+    duration: 92,
+    rating: "PG",
+    status: "Coming Soon",
+    posterUrl: "https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",
+    releaseDate: "2023-04-05",
+    director: "Aaron Horvath, Michael Jelenic",
+    cast: ["Chris Pratt", "Anya Taylor-Joy", "Charlie Day", "Jack Black"],
+    trailerUrl: "https://www.youtube.com/watch?v=TnGl01FkMMo",
+    score: 7.0,
+    popularity: 94,
+  },
+  {
+    id: "MOV-013",
+    title: "Inside Out 2",
+    genre: "Animation / Adventure / Comedy",
+    description: "Riley's emotions meet a new group of feelings as she navigates the changes and challenges of being a teenager.",
+    duration: 96,
+    rating: "PG",
+    status: "Coming Soon",
+    posterUrl: "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+    releaseDate: "2024-06-14",
+    director: "Kelsey Mann",
+    cast: ["Amy Poehler", "Maya Hawke", "Kensington Tallman", "Liza Lapira"],
+    trailerUrl: "https://www.youtube.com/watch?v=VWavstJydE4",
+    score: 7.6,
+    popularity: 93,
+  },
+  {
+    id: "MOV-014",
+    title: "Dune: Part Two",
+    genre: "Action / Adventure / Science Fiction",
+    description: "Paul Atreides joins Chani and the Fremen on a journey of revenge and a fight for the future of Arrakis.",
+    duration: 166,
+    rating: "PG-13",
+    status: "Coming Soon",
+    posterUrl: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+    releaseDate: "2024-03-01",
+    director: "Denis Villeneuve",
+    cast: ["Timothée Chalamet", "Zendaya", "Rebecca Ferguson", "Austin Butler"],
+    trailerUrl: "https://www.youtube.com/watch?v=Way9Dexny3w",
+    score: 8.5,
+    popularity: 92,
+  },
+  {
+    id: "MOV-015",
+    title: "Deadpool & Wolverine",
+    genre: "Action / Comedy / Science Fiction",
+    description: "Wade Wilson is pulled into a mission that brings him together with a reluctant Wolverine and changes their worlds.",
+    duration: 128,
+    rating: "R",
+    status: "Coming Soon",
+    posterUrl: "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+    releaseDate: "2024-07-26",
+    director: "Shawn Levy",
+    cast: ["Ryan Reynolds", "Hugh Jackman", "Emma Corrin", "Matthew Macfadyen"],
+    trailerUrl: "https://www.youtube.com/watch?v=73_1biulkYk",
+    score: 7.6,
+    popularity: 96,
+  },
+  {
+    id: "MOV-016",
+    title: "Kung Fu Panda 4",
+    genre: "Action / Adventure / Animation / Comedy / Fantasy",
+    description: "Po is chosen to become the Valley of Peace's spiritual leader and must find a new Dragon Warrior to take his place.",
+    duration: 94,
+    rating: "PG",
+    status: "Coming Soon",
+    posterUrl: "https://image.tmdb.org/t/p/w500/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg",
+    releaseDate: "2024-03-08",
+    director: "Mike Mitchell",
+    cast: ["Jack Black", "Awkwafina", "Viola Davis", "Dustin Hoffman"],
+    trailerUrl: "https://www.youtube.com/watch?v=_inKs4eeHiI",
+    score: 6.3,
+    popularity: 86,
+  },
 ];
 
 const seed: Store = {
@@ -162,12 +332,12 @@ const seed: Store = {
     { id: "TYPE-004", name: "VIP", description: "Premium auditorium experience", status: "Inactive" },
   ],
   movies: [
-    { id: "MOV-001", title: "Venom: The Last Dance", genre: "Action / Sci-Fi", description: "Eddie and Venom are on the run, facing a devastating decision as their worlds close in.", duration: 109, rating: "PG-13", status: "Now Showing", posterUrl: "https://media.themoviedb.org/t/p/w300_and_h450_face/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg" },
-    { id: "MOV-002", title: "A Minecraft Movie", genre: "Adventure / Comedy", description: "Four misfits are pulled through a mysterious portal into a cubic world.", duration: 101, rating: "PG", status: "Now Showing", posterUrl: "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg" },
-    { id: "MOV-003", title: "The Wild Robot", genre: "Animation / Adventure", description: "A robot finds herself stranded on an island and forms an unlikely family.", duration: 102, rating: "PG", status: "Coming Soon", posterUrl: "https://image.tmdb.org/t/p/w500/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg" },
+    { id: "MOV-001", title: "Venom: The Last Dance", genre: "Action / Sci-Fi", description: "Eddie and Venom are on the run, facing a devastating decision as their worlds close in.", duration: 109, rating: "PG-13", status: "Now Showing", posterUrl: "https://media.themoviedb.org/t/p/w300_and_h450_face/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg", trailerUrl: "https://www.youtube.com/watch?v=__2bjWbetsA" },
+    { id: "MOV-002", title: "A Minecraft Movie", genre: "Adventure / Comedy", description: "Four misfits are pulled through a mysterious portal into a cubic world.", duration: 101, rating: "PG", status: "Now Showing", posterUrl: "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg", trailerUrl: "https://www.youtube.com/watch?v=8B1EtVPBSMw" },
+    { id: "MOV-003", title: "The Wild Robot", genre: "Animation / Adventure", description: "A robot finds herself stranded on an island and forms an unlikely family.", duration: 102, rating: "PG", status: "Coming Soon", posterUrl: "https://image.tmdb.org/t/p/w500/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg", trailerUrl: "https://www.youtube.com/watch?v=67vbA5ZJdKQ" },
     ...movieCatalogAdditions,
   ],
-  movieCatalogVersion: 1,
+  movieCatalogVersion: 2,
   sales: [
     { id: "POS-1048", movie: "Venom: The Last Dance", seats: 2, payment: "Card", cashier: "Sofia Khan", amount: 34, createdAt: "2026-12-04T10:20:00" },
     { id: "POS-1047", movie: "A Minecraft Movie", seats: 4, payment: "Cash", cashier: "Sofia Khan", amount: 56, createdAt: "2026-12-04T09:42:00" },
@@ -208,10 +378,10 @@ export function getAdminStore() {
     writeStore(store);
   }
   const movies: AdminMovie[] = store.movies ?? seed.movies ?? [];
-  if ((store.movieCatalogVersion ?? 0) < 1) {
+  if ((store.movieCatalogVersion ?? 0) < 2) {
     const existingMovieIds = new Set(movies.map((movie) => movie.id));
     movies.push(...movieCatalogAdditions.filter((movie) => !existingMovieIds.has(movie.id)));
-    store.movieCatalogVersion = 1;
+    store.movieCatalogVersion = 2;
     writeStore(store);
   }
   const venom = movies.find((movie) => movie.id === "MOV-001");
@@ -219,6 +389,22 @@ export function getAdminStore() {
     venom.posterUrl = "https://media.themoviedb.org/t/p/w300_and_h450_face/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg";
     writeStore(store);
   }
+  const trailerUrls: Record<string, string> = {
+    "MOV-001": "https://www.youtube.com/watch?v=__2bjWbetsA",
+    "MOV-002": "https://www.youtube.com/watch?v=8B1EtVPBSMw",
+    "MOV-003": "https://www.youtube.com/watch?v=67vbA5ZJdKQ",
+    "MOV-006": "https://www.youtube.com/watch?v=rBxcF-r9Ibs",
+    "MOV-007": "https://www.youtube.com/watch?v=2QKg5SZ_35I",
+  };
+  let trailersMigrated = false;
+  for (const [id, trailerUrl] of Object.entries(trailerUrls)) {
+    const movie = movies.find((entry) => entry.id === id);
+    if (movie && movie.trailerUrl !== trailerUrl) {
+      movie.trailerUrl = trailerUrl;
+      trailersMigrated = true;
+    }
+  }
+  if (trailersMigrated) writeStore(store);
   if (!store.sales) store.sales = seed.sales;
   if (!store.tickets) store.tickets = seed.tickets;
   if (!store.bookings) store.bookings = seed.bookings;
@@ -539,14 +725,46 @@ export function startCinemaBookingAd(customerId: string) {
 }
 
 export function createCinemaBooking(
-  input: { movieId: string; showDate: string; showTime: string; seats: number; discountToken?: string },
+  input: {
+    movieId: string;
+    showDate: string;
+    showTime: string;
+    cinemaId: string;
+    hall: string;
+    seatNumbers: string[];
+    paymentMethod: string;
+    discountToken?: string;
+  },
   customer: { id: string; name: string; email: string },
 ) {
   const store = readStore();
   const movie = store.movies?.find((item) => item.id === input.movieId && item.status === "Now Showing");
   if (!movie) throw new Error("Choose a movie that is currently showing");
-  if (!Number.isInteger(input.seats) || input.seats < 1 || input.seats > 8) {
-    throw new Error("Choose between 1 and 8 tickets");
+  if (!Array.isArray(input.seatNumbers) || input.seatNumbers.length < 1 || input.seatNumbers.length > 8) {
+    throw new Error("Choose between 1 and 8 seats");
+  }
+  if (new Set(input.seatNumbers).size !== input.seatNumbers.length) {
+    throw new Error("Each selected seat must be unique");
+  }
+  const validSeats = new Set(
+    ["A", "B", "C", "D", "E", "F"].flatMap((row) =>
+      Array.from({ length: 8 }, (_, index) => `${row}${index + 1}`),
+    ),
+  );
+  if (input.seatNumbers.some((seat) => !validSeats.has(seat))) {
+    throw new Error("Choose valid seats from the seating chart");
+  }
+  if (input.cinemaId !== "sen-sok") {
+    throw new Error("Choose an available cinema");
+  }
+  if (!["Hall 1", "Hall 2", "Hall 3"].includes(input.hall)) {
+    throw new Error("Choose an available cinema hall");
+  }
+  if (!["ABA Pay", "KHQR", "Credit/Debit Card", "Cash at Cinema"].includes(input.paymentMethod)) {
+    throw new Error("Choose a supported payment method");
+  }
+  if (input.paymentMethod !== "Cash at Cinema") {
+    throw new Error("This payment method is not integrated yet");
   }
   const parsedShowDate = new Date(`${input.showDate}T00:00:00Z`);
   if (
@@ -558,6 +776,20 @@ export function createCinemaBooking(
   }
   if (!["10:00", "13:00", "16:00", "19:00"].includes(input.showTime)) {
     throw new Error("Choose an available showtime");
+  }
+  const reservedSeats = new Set(
+    (store.bookings ?? [])
+      .filter((booking) =>
+        booking.movieId === input.movieId
+        && booking.showDate === input.showDate
+        && booking.showTime === input.showTime
+        && (booking.cinemaId ?? "sen-sok") === input.cinemaId
+        && (booking.hall ?? "Hall 1") === input.hall,
+      )
+      .flatMap((booking) => booking.seatNumbers ?? []),
+  );
+  if (input.seatNumbers.some((seat) => reservedSeats.has(seat))) {
+    throw new Error("One or more selected seats have just been booked. Choose different seats.");
   }
 
   const now = new Date();
@@ -591,7 +823,10 @@ export function createCinemaBooking(
     discountApplied = true;
   }
 
-  const unitPrice = 5 * (discountApplied ? 0.8 : 1);
+  const totalAmount = input.seatNumbers.reduce(
+    (total, seat) => total + ((seat.startsWith("E") || seat.startsWith("F") ? 8 : 5) * (discountApplied ? 0.8 : 1)),
+    0,
+  );
   const booking: CinemaBooking = {
     id: `BK-${randomUUID().slice(0, 8).toUpperCase()}`,
     customerId: customer.id,
@@ -600,11 +835,15 @@ export function createCinemaBooking(
     movieId: movie.id,
     movie: movie.title,
     cinema: "CinemaHub Sen Sok, Sen Sok, Phnom Penh",
+    cinemaId: input.cinemaId,
+    hall: input.hall,
     showDate: input.showDate,
     showTime: input.showTime,
-    seats: input.seats,
+    seats: input.seatNumbers.length,
+    seatNumbers: input.seatNumbers,
+    paymentMethod: input.paymentMethod,
     discountApplied,
-    totalAmount: Number((unitPrice * input.seats).toFixed(2)),
+    totalAmount: Number(totalAmount.toFixed(2)),
     status: "Awaiting payment",
     ticketCodes: [],
     createdAt: now.toISOString(),
@@ -620,6 +859,24 @@ export function createCinemaBooking(
   });
   writeStore(store);
   return booking;
+}
+
+export function getUnavailableCinemaSeats(input: {
+  movieId: string;
+  showDate: string;
+  showTime: string;
+  cinemaId: string;
+  hall: string;
+}) {
+  return (readStore().bookings ?? [])
+    .filter((booking) =>
+      booking.movieId === input.movieId
+      && booking.showDate === input.showDate
+      && booking.showTime === input.showTime
+      && (booking.cinemaId ?? "sen-sok") === input.cinemaId
+      && (booking.hall ?? "Hall 1") === input.hall,
+    )
+    .flatMap((booking) => booking.seatNumbers ?? []);
 }
 
 export function completeCinemaBookingPayment(bookingId: string, customerId: string) {

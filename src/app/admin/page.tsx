@@ -30,7 +30,7 @@ type Settings = {
 };
 type Movie = {
   id: string; title: string; genre: string; description: string; duration: number;
-  rating: string; status: "Now Showing" | "Coming Soon" | "Ended"; posterUrl: string;
+  rating: string; status: "Now Showing" | "Coming Soon" | "Ended"; posterUrl: string; trailerUrl?: string;
 };
 type Sale = { id: string; movie: string; seats: number; payment: "Cash" | "Card" | "Wallet"; cashier: string; amount: number; createdAt: string };
 type Role = { id: string; name: string; description: string; permissions: RolePermission[]; builtIn: boolean; enabled: boolean };
@@ -68,7 +68,7 @@ export default function AdminPage() {
   const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
   const [movies, setMovies] = useState<Movie[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
-  const [movieForm, setMovieForm] = useState({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing" as Movie["status"], posterUrl: "" });
+  const [movieForm, setMovieForm] = useState({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing" as Movie["status"], posterUrl: "", trailerUrl: "" });
   const [posterFile, setPosterFile] = useState<File | null>(null);
   const [posterPreview, setPosterPreview] = useState("");
   const [editingMovieId, setEditingMovieId] = useState<string | null>(null);
@@ -410,7 +410,7 @@ export default function AdminPage() {
       }
       return;
     }
-    setMovieForm({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing", posterUrl: "" });
+    setMovieForm({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing", posterUrl: "", trailerUrl: "" });
     clearPosterFile();
     setNotice(editingMovieId ? "Movie updated" : `${data.title} added to movies`);
     setEditingMovieId(null);
@@ -679,8 +679,9 @@ export default function AdminPage() {
                     clearPosterFile();
                   }} placeholder="https://example.com/poster.jpg" /></label>
                   {(posterPreview || movieForm.posterUrl) && <div className="poster-upload-preview"><img src={posterPreview || movieForm.posterUrl} alt="Poster preview" /><span>Poster preview</span></div>}
+                  <label>Trailer URL<input type="url" value={movieForm.trailerUrl} onChange={(event) => setMovieForm({ ...movieForm, trailerUrl: event.target.value })} placeholder="https://www.youtube.com/watch?v=..." /></label>
                   <label>Synopsis<textarea required maxLength={1000} value={movieForm.description} onChange={(event) => setMovieForm({ ...movieForm, description: event.target.value })} placeholder="Write a short movie description" /></label>
-                  <div className="movie-form-actions"><button className="add-user" type="submit"><Plus size={16} /> {editingMovieId ? "Save changes" : "Add movie"}</button>{editingMovieId && <button className="cancel-edit" type="button" onClick={() => { setEditingMovieId(null); clearPosterFile(); setMovieForm({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing", posterUrl: "" }); }}>Cancel</button>}</div>
+                  <div className="movie-form-actions"><button className="add-user" type="submit"><Plus size={16} /> {editingMovieId ? "Save changes" : "Add movie"}</button>{editingMovieId && <button className="cancel-edit" type="button" onClick={() => { setEditingMovieId(null); clearPosterFile(); setMovieForm({ title: "", genre: "", description: "", duration: 100, rating: "PG-13", status: "Now Showing", posterUrl: "", trailerUrl: "" }); }}>Cancel</button>}</div>
                 </div>
               </form>
               <div className="admin-panel type-list">
@@ -697,7 +698,7 @@ export default function AdminPage() {
                     <select value={movie.status} onChange={(event) => updateMovie(movie.id, { status: event.target.value as Movie["status"] })}>
                       <option>Now Showing</option><option>Coming Soon</option><option>Ended</option>
                     </select>
-                    <button className="delete-icon edit-movie-button" aria-label={`Edit ${movie.title}`} onClick={() => { setEditingMovieId(movie.id); clearPosterFile(); setMovieForm({ title: movie.title, genre: movie.genre, description: movie.description, duration: movie.duration, rating: movie.rating, status: movie.status, posterUrl: movie.posterUrl }); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil size={15} /></button>
+                    <button className="delete-icon edit-movie-button" aria-label={`Edit ${movie.title}`} onClick={() => { setEditingMovieId(movie.id); clearPosterFile(); setMovieForm({ title: movie.title, genre: movie.genre, description: movie.description, duration: movie.duration, rating: movie.rating, status: movie.status, posterUrl: movie.posterUrl, trailerUrl: movie.trailerUrl ?? "" }); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil size={15} /></button>
                     <button className="delete-icon" aria-label={`Delete ${movie.title}`} onClick={() => deleteMovie(movie.id)}><Trash2 size={15} /></button>
                   </div>
                 ))}

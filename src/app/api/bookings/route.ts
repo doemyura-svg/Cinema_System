@@ -25,7 +25,10 @@ export async function POST(request: NextRequest) {
     movieId: z.string().trim().min(1),
     showDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     showTime: z.enum(["10:00", "13:00", "16:00", "19:00"]),
-    seats: z.number().int().min(1).max(8),
+    cinemaId: z.literal("sen-sok"),
+    hall: z.enum(["Hall 1", "Hall 2", "Hall 3"]),
+    seatNumbers: z.array(z.string().regex(/^[A-F][1-8]$/)).min(1).max(8),
+    paymentMethod: z.enum(["ABA Pay", "KHQR", "Credit/Debit Card", "Cash at Cinema"]),
     discountToken: z.string().min(1).optional(),
   }).strict().safeParse(await request.json());
   if (!parsed.success) {
@@ -37,7 +40,14 @@ export async function POST(request: NextRequest) {
     const message = error instanceof Error ? error.message : "Unable to create booking";
     const inputErrors = new Set([
       "Choose a movie that is currently showing",
-      "Choose between 1 and 8 tickets",
+      "Choose between 1 and 8 seats",
+      "Each selected seat must be unique",
+      "Choose valid seats from the seating chart",
+      "Choose an available cinema",
+      "Choose an available cinema hall",
+      "Choose a supported payment method",
+      "This payment method is not integrated yet",
+      "One or more selected seats have just been booked. Choose different seats.",
       "Choose a valid show date",
       "Choose an available showtime",
       "Choose a future showtime",

@@ -188,6 +188,15 @@
       "status": "Active",
       "passwordHash": "cfea48fe2a8a2b1e42a984f34ecfa29b2d8d0acadfed5536127ff48afbacdf6a65634d8b91f7cf10fcf59a2c5de552b16d3d930fd53e441170254c86d86b7372",
       "passwordSalt": "ae7729c942c42e6e613a7194fecfdfa3"
+    },
+    {
+      "id": "CUS-003",
+      "name": "Sokry",
+      "email": "sokry132023@gmail.come",
+      "role": "Customer",
+      "status": "Active",
+      "passwordHash": "7b5e56a8b88b84cc3985dd1c44fbb69a2f6bad237c6812c6148159fcebe78a7f0ed098812d24251c6fefc8367f7f58513752a98dc42882b6617bf003f0f2835e",
+      "passwordSalt": "901a0e7654a78c4e6a4a183864d73163"
     }
   ],
   "sessions": {
@@ -202,6 +211,14 @@
     "fh-CGgEMuWKYRZd5jilqQFUo5enU0YwOCenorjq8jKY": {
       "userId": "USR-001",
       "expiresAt": 1799194782700
+    },
+    "m0PNrHpLOX3uCDGTWasy79-IHfb5U5vpm0bnI9DuGQM": {
+      "userId": "CUS-003",
+      "expiresAt": 1796674035623
+    },
+    "IMXYvYYAHiReQW3YcWm4i76Y3uHVqGyJNTmgA5b0pXI": {
+      "userId": "USR-001",
+      "expiresAt": 1799239349039
     }
   },
   "staffRosterVersion": 1

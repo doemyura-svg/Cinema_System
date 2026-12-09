@@ -1,11 +1,12 @@
 import { connection } from "next/server";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { ArrowRight, Clapperboard, Play, Ticket } from "lucide-react";
+import { ArrowRight, Clapperboard, Ticket } from "lucide-react";
 import SiteHeader from "@/app/components/site-header";
 import { getAdminStore } from "@/server/admin-store";
 import { getSessionUser } from "@/server/auth-store";
 import MoviePosterUploader from "@/app/components/movie-poster-uploader";
+import MovieTrailerButton from "@/app/components/movie-trailer-button";
 
 export const instant = false;
 
@@ -30,8 +31,8 @@ export default async function Home() {
             </div>
             <p>{featuredMovie.description}</p>
             <div className="hero-actions">
-              <Link href={`/movies?search=${encodeURIComponent(featuredMovie.title)}`} className="primary-button"><Ticket size={18} /> View movie</Link>
-              <Link className="trailer-button" href="/movies"><span><Play size={17} fill="currentColor" /></span> Explore movies</Link>
+              <Link href={`/movies/${encodeURIComponent(featuredMovie.id)}`} className="primary-button"><Ticket size={18} /> View movie</Link>
+              <MovieTrailerButton title={featuredMovie.title} trailerUrl={featuredMovie.trailerUrl} className="hero-trailer-trigger" />
             </div>
           </div>
         ) : (
@@ -50,14 +51,15 @@ export default async function Home() {
           {movies.slice(0, 4).map((movie) => (
             <article className="movie-card" key={movie.id}>
               <div className="poster">
-                <Link href={`/movies?search=${encodeURIComponent(movie.title)}`} className="poster-link" aria-label={`View ${movie.title} details`}>
+                <Link href={`/movies/${encodeURIComponent(movie.id)}`} className="poster-link" aria-label={`View ${movie.title} details`}>
                   {movie.posterUrl ? <img src={movie.posterUrl} alt={`${movie.title} poster`} /> : <Clapperboard className="catalog-poster-fallback" size={28} />}
                   <div className="poster-overlay"><span>View details</span></div>
                 </Link>
                 <MoviePosterUploader movieId={movie.id} title={movie.title} posterUrl={movie.posterUrl} isAdmin={isAdmin} />
               </div>
-              <Link href={`/movies?search=${encodeURIComponent(movie.title)}`} className="movie-card-title"><h3>{movie.title}</h3></Link>
+              <Link href={`/movies/${encodeURIComponent(movie.id)}`} className="movie-card-title"><h3>{movie.title}</h3></Link>
               <div className="movie-meta"><span>{movie.genre}</span><span>{movie.duration} min</span></div>
+              <MovieTrailerButton title={movie.title} trailerUrl={movie.trailerUrl} />
             </article>
           ))}
         </div> : <p className="catalog-message">There are no movies showing right now.</p>}

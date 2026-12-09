@@ -38,8 +38,8 @@ Admins can add custom staff roles under **Roles & permissions**, choose the perm
 
 Admins can select the profile avatar or sidebar profile card to upload a JPG, PNG, or WebP profile image up to 5 MB. The notification bell shows recent audit activity and links to the full activity log.
 
-Cashiers can record counter sales at the configured ticket price; each sale creates unique entry codes. Ticket Checkers can enter a code to validate it once. Operators can save auditorium readiness checklists and report incidents. Ticket validation is manual rather than camera-based; showtime booking and real payment processing are not integrated.
+Cashiers can record counter sales at the configured ticket price; each sale creates unique entry codes. Ticket Checkers can enter a code to validate it once. Operators can save auditorium readiness checklists and report incidents. Customers can browse movie details and trailers, reserve available seats for scheduled screenings, and print a reservation QR. ABA Pay, KHQR, and card processing are not integrated; online reservations remain unpaid until settled at the cinema. The demo payment action is clearly marked and does not process money.
 
-## Local data
+## Local data and booking limitations
 
-Development authentication, sessions, custom roles, movie records, sales, and settings are persisted in local JSON files under `.data/`; uploaded posters are stored under `.data/posters/`. This lightweight store is for local development and is not a production PostgreSQL integration. Replace it with a transactional database and durable object storage before deploying to production.
+Development authentication, sessions, custom roles, movie records, seat reservations, sales, and settings are persisted in local JSON files under `.data/`; uploaded posters are stored under `.data/posters/`. This lightweight store is for local development and is not a production PostgreSQL integration. Seat availability is checked when a reservation is created, but the JSON store does not provide cross-process transactional locking. Replace it with a transactional database and durable object storage before deploying to production.
